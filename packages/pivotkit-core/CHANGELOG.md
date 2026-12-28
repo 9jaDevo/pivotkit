@@ -6,6 +6,11 @@ All notable changes to `pivotkit-core` are documented in this file. The format i
 
 ## [Unreleased]
 
+### Fixed
+
+- `toGrid` no longer stops with `RangeError: Maximum call stack size exceeded` for a table with more than
+  about 120,000 merged cells ([#1680](https://github.com/eizedev/pivotkit/issues/1680)).
+
 ## [0.17.0] - 2026-12-28
 
 ### Added

@@ -479,7 +479,7 @@ export function toGrid(result, options) {
     mergeRegion(header, 0, 0, h, width, merges);
     const bodyMerges = [];
     mergeRegion(body, 0, 0, body.length, k, bodyMerges);
-    merges.push(...bodyMerges.map((m) => ({ ...m, row: m.row + h })));
+    for (const m of bodyMerges) merges.push({ ...m, row: m.row + h });
     applyConditional(g, body);
 
     const rows = header.concat(body);
