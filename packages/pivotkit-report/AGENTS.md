@@ -59,6 +59,7 @@ A new operation needs:
 
 1. A module with words, input and output JSON Schema, `http` route and `run` (see `render-view.js`).
    Add its object to `entries` in `src/operations.js`.
+   If the server can answer 409, list the codes and reasons in `conflicts`, including saving the result.
 2. Tests in `test/operations.test.js`.
 3. Its words and example in pivotkit-server's `src/rest/routes.js`.
 4. `node scripts/openapi.js` to write `docs/openapi.json` again.
