@@ -30,6 +30,10 @@ All notable changes to `pivotkit-core` are documented in this file. The format i
 - Negative `bytes` keep their minus sign in locales that use digits other than 0–9, except when
   the amount rounds to zero ([#1757](https://github.com/eizedev/pivotkit/issues/1757),
   [#1761](https://github.com/eizedev/pivotkit/pull/1761), thanks @KirDE).
+- Treemap tiles measure text in the chart's font on screen and in SVG reports. Narrow tiles keep a
+  shorter name or the full value where it fits
+  ([#955](https://github.com/eizedev/pivotkit/issues/955),
+  [#1739](https://github.com/eizedev/pivotkit/pull/1739), thanks @KirDE).
 - A rolling month, quarter or year keeps the right rows even when its cutoff falls in the first
   or last month a JavaScript `Date` can represent ([#1795](https://github.com/eizedev/pivotkit/issues/1795),
   [#1799](https://github.com/eizedev/pivotkit/pull/1799), thanks @KirDE).

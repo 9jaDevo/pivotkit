@@ -27,6 +27,10 @@ All notable changes to `pivotkit-report` are documented in this file. The format
 - In a chart with grouped bars, labels of high and low points use the drawn bar positions, as on
   screen ([#954](https://github.com/eizedev/pivotkit/issues/954),
   [#1735](https://github.com/eizedev/pivotkit/pull/1735), thanks @KirDE).
+- Treemap tiles measure text in the chart's font in SVG charts. Narrow tiles keep a
+  shorter name or the full value where it fits
+  ([#955](https://github.com/eizedev/pivotkit/issues/955),
+  [#1739](https://github.com/eizedev/pivotkit/pull/1739), thanks @KirDE).
 - SVG charts use the text widths from ECharts to fit the labels of reference lines and high and
   low points when the renderer provides `Model` ([#955](https://github.com/eizedev/pivotkit/issues/955),
   [#1748](https://github.com/eizedev/pivotkit/pull/1748), thanks @KirDE).

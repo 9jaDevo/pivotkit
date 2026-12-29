@@ -50,6 +50,10 @@ All notable changes to `pivotkit-element` are documented in this file. The forma
 - When the report gets narrower or wider, the Table and Chart tabs check the room for their
   icons again as the padding changes ([#1687](https://github.com/eizedev/pivotkit/issues/1687),
   [#1700](https://github.com/eizedev/pivotkit/pull/1700), thanks @KirDE).
+- Treemap tiles measure text in the chart's font. Narrow tiles keep a
+  shorter name or the full value where it fits
+  ([#955](https://github.com/eizedev/pivotkit/issues/955),
+  [#1739](https://github.com/eizedev/pivotkit/pull/1739), thanks @KirDE).
 - Leaving the page while drag and drop loads no longer warns that the file failed to load.
   A failed load on the current page still gives a warning
   ([#1760](https://github.com/eizedev/pivotkit/issues/1760),

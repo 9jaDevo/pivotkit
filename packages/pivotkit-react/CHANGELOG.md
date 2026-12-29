@@ -50,6 +50,10 @@ All notable changes to `pivotkit-react` are documented in this file. The format 
   page's fixed bars in browsers with the Popover API
   ([#223](https://github.com/eizedev/pivotkit/issues/223),
   [#1775](https://github.com/eizedev/pivotkit/pull/1775), thanks @KirDE).
+- Treemap tiles measure text in the chart's font. Narrow tiles keep a
+  shorter name or the full value where it fits
+  ([#955](https://github.com/eizedev/pivotkit/issues/955),
+  [#1739](https://github.com/eizedev/pivotkit/pull/1739), thanks @KirDE).
 - When the report gets narrower or wider, the Table and Chart tabs check the room for their
   icons again as the padding changes ([#1687](https://github.com/eizedev/pivotkit/issues/1687),
   [#1700](https://github.com/eizedev/pivotkit/pull/1700), thanks @KirDE).
