@@ -5,7 +5,7 @@
             "docs/model-data.md": [548],
             "docs/privacy.md": [513],
             "docs/reference/mcp.md": [886],
-            "docs/reference/rest.md": [952],
+            "docs/reference/rest.md": [950],
             "docs/reference/sources.md": [890],
             "docs/security.md": [923]
         },
@@ -93,7 +93,7 @@
         },
         "lines": {
             "packages/pivotkit-cli/src/credential-store.js Function 'credentialStore'": [134],
-            "packages/pivotkit-cli/src/remote.js Function 'createClient'": [161],
+            "packages/pivotkit-cli/src/remote.js Function 'createClient'": [156],
             "packages/pivotkit-mcp/src/http.js Async function 'createHttpHandler'": [159],
             "packages/pivotkit-react/src/chip-menus.jsx Function 'TopLevel'": [125],
             "packages/pivotkit-react/src/fields.jsx Function 'FieldPanel'": [139],
