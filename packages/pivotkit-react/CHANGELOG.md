@@ -36,6 +36,10 @@ All notable changes to `pivotkit-react` are documented in this file. The format 
 - Parameter titles in the note about a copied link leave out the direction characters U+206A to U+206F
   ([#1692](https://github.com/eizedev/pivotkit/issues/1692),
   [#1711](https://github.com/eizedev/pivotkit/pull/1711), thanks @KirDE).
+- The **Top 10** guide now reaches the count. Choose **Do it for me** to apply it or **Done**
+  to end the guide without changing it
+  ([#1174](https://github.com/eizedev/pivotkit/issues/1174),
+  [#1744](https://github.com/eizedev/pivotkit/pull/1744), thanks @KirDE).
 - Running `npm pack` again after a source change leaves out the old JavaScript chunks from the
   previous build ([#1821](https://github.com/eizedev/pivotkit/issues/1821),
   [#1823](https://github.com/eizedev/pivotkit/pull/1823), thanks @KirDE).

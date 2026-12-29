@@ -36,6 +36,10 @@ All notable changes to `pivotkit-element` are documented in this file. The forma
 - Parameter titles in the note about a copied link leave out the direction characters U+206A to U+206F
   ([#1692](https://github.com/eizedev/pivotkit/issues/1692),
   [#1711](https://github.com/eizedev/pivotkit/pull/1711), thanks @KirDE).
+- The **Top 10** guide now reaches the count. Choose **Do it for me** to apply it or **Done**
+  to end the guide without changing it
+  ([#1174](https://github.com/eizedev/pivotkit/issues/1174),
+  [#1744](https://github.com/eizedev/pivotkit/pull/1744), thanks @KirDE).
 - A cycle or BigInt in `limits` or `importLimits` no longer blanks the report. The report ignores
   the override it cannot read. A console warning names the prop once, also for `labels` and
   `fieldDefaults` ([#848](https://github.com/eizedev/pivotkit/issues/848),
