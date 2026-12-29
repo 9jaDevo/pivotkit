@@ -142,8 +142,8 @@ After `uvx zensical@<version> build --strict`, `node scripts/check-readme-links.
 
 - Check the licence of every library you add. It must be permissive and free for companies.
   The devDependency `sharp` brings prebuilt libvips under LGPL-3.0-or-later as the one exception.
-  It writes the README's GIF, compresses documentation screenshots and runs in the screenshot tests.
-  No package ships it.
+  It writes the README's GIF and the WebP tour poster and compresses screenshots for the documentation,
+  including the phone previews. The screenshot and clip tests use it too. No package ships it.
 - Check that it is maintained: its last release, whether its repository is archived, whether npm
   marks it deprecated, and whether a successor is announced. Maintainers check the same for every
   dependency in each release round ([RELEASING.md](RELEASING.md#2-prepare-one-pull-request)).
