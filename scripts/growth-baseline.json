@@ -1,7 +1,6 @@
 {
     "docs": {
         "pages": {
-            "docs/concepts/limits.md": [431],
             "docs/getting-started/kubernetes.md": [491],
             "docs/model-data.md": [548],
             "docs/privacy.md": [513],
