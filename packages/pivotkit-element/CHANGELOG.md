@@ -51,6 +51,11 @@ All notable changes to `pivotkit-element` are documented in this file. The forma
 - In a medium report the field list leaves enough room for “Responsibilities” beside its zone
   mark at 16 px in Arial ([#1724](https://github.com/eizedev/pivotkit/issues/1724),
   [#1733](https://github.com/eizedev/pivotkit/pull/1733), thanks @KirDE).
+- On a phone, the menus of Views, Export, More and the Table and Chart settings show their name at
+  the top. **Show me** marks the name when the menu covers its button. In a submenu the mark follows
+  the title
+  ([#1161](https://github.com/eizedev/pivotkit/issues/1161),
+  [#1750](https://github.com/eizedev/pivotkit/pull/1750), thanks @KirDE).
 - A description shown on hover or focus in the field list, a zone or a chip stays above the
   page's fixed bars in browsers with the Popover API
   ([#223](https://github.com/eizedev/pivotkit/issues/223),

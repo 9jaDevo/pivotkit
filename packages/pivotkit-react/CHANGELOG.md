@@ -51,6 +51,11 @@ All notable changes to `pivotkit-react` are documented in this file. The format 
   the override it cannot read. A console warning names the prop once, also for `labels` and
   `fieldDefaults` ([#848](https://github.com/eizedev/pivotkit/issues/848),
   [#1734](https://github.com/eizedev/pivotkit/pull/1734), thanks @KirDE).
+- On a phone, the menus of Views, Export, More and the Table and Chart settings show their name at
+  the top. **Show me** marks the name when the menu covers its button. In a submenu the mark follows
+  the title
+  ([#1161](https://github.com/eizedev/pivotkit/issues/1161),
+  [#1750](https://github.com/eizedev/pivotkit/pull/1750), thanks @KirDE).
 - In a medium report the field list leaves enough room for “Responsibilities” beside its zone
   mark at 16 px in Arial ([#1724](https://github.com/eizedev/pivotkit/issues/1724),
   [#1733](https://github.com/eizedev/pivotkit/pull/1733), thanks @KirDE).
