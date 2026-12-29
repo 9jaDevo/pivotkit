@@ -40,6 +40,10 @@ All notable changes to `pivotkit-element` are documented in this file. The forma
   the override it cannot read. A console warning names the prop once, also for `labels` and
   `fieldDefaults` ([#848](https://github.com/eizedev/pivotkit/issues/848),
   [#1734](https://github.com/eizedev/pivotkit/pull/1734), thanks @KirDE).
+- When a help answer asks you to add a field first, **How do I add a field?** guides you
+  to **Add to Values** if a value is missing, otherwise to **Add to Rows**
+  ([#1174](https://github.com/eizedev/pivotkit/issues/1174),
+  [#1756](https://github.com/eizedev/pivotkit/pull/1756), thanks @KirDE).
 - In a medium report the field list leaves enough room for “Responsibilities” beside its zone
   mark at 16 px in Arial ([#1724](https://github.com/eizedev/pivotkit/issues/1724),
   [#1733](https://github.com/eizedev/pivotkit/pull/1733), thanks @KirDE).

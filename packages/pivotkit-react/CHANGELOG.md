@@ -39,6 +39,10 @@ All notable changes to `pivotkit-react` are documented in this file. The format 
 - Running `npm pack` again after a source change leaves out the old JavaScript chunks from the
   previous build ([#1821](https://github.com/eizedev/pivotkit/issues/1821),
   [#1823](https://github.com/eizedev/pivotkit/pull/1823), thanks @KirDE).
+- When a help answer asks you to add a field first, **How do I add a field?** guides you
+  to **Add to Values** if a value is missing, otherwise to **Add to Rows**
+  ([#1174](https://github.com/eizedev/pivotkit/issues/1174),
+  [#1756](https://github.com/eizedev/pivotkit/pull/1756), thanks @KirDE).
 - A cycle or BigInt in `limits` or `importLimits` no longer blanks the report. The report ignores
   the override it cannot read. A console warning names the prop once, also for `labels` and
   `fieldDefaults` ([#848](https://github.com/eizedev/pivotkit/issues/848),
