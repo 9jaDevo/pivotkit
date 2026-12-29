@@ -56,6 +56,7 @@ export const de = {
     stateCalendarDesc: "Kalenderreihenfolge, umgekehrt",
     toolbar: "Werkzeugleiste des Berichts",
     table: "Tabelle",
+    showTable: "Tabelle anzeigen",
     chart: "Diagramm",
     both: "Beides",
     bothShown: "Tabelle und Diagramm",

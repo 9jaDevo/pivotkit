@@ -59,6 +59,11 @@ All notable changes to `pivotkit-react` are documented in this file. The format 
 - In a medium report the field list leaves enough room for “Responsibilities” beside its zone
   mark at 16 px in Arial ([#1724](https://github.com/eizedev/pivotkit/issues/1724),
   [#1733](https://github.com/eizedev/pivotkit/pull/1733), thanks @KirDE).
+- On a phone, when a report built from an empty one has too little room for the table, **Show table**
+  folds the zones. The zones scroll above the button as you add fields. In Chart the tabs stay in reach
+  ([#1682](https://github.com/eizedev/pivotkit/issues/1682),
+  [#1709](https://github.com/eizedev/pivotkit/issues/1709),
+  [#1714](https://github.com/eizedev/pivotkit/pull/1714), thanks @KirDE).
 - A description shown on hover or focus in the field list, a zone or a chip stays above the
   page's fixed bars in browsers with the Popover API
   ([#223](https://github.com/eizedev/pivotkit/issues/223),

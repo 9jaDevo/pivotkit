@@ -60,6 +60,11 @@ All notable changes to `pivotkit-element` are documented in this file. The forma
   page's fixed bars in browsers with the Popover API
   ([#223](https://github.com/eizedev/pivotkit/issues/223),
   [#1775](https://github.com/eizedev/pivotkit/pull/1775), thanks @KirDE).
+- On a phone, when a report built from an empty one has too little room for the table, **Show table**
+  folds the zones. The zones scroll above the button as you add fields. In Chart the tabs stay in reach
+  ([#1682](https://github.com/eizedev/pivotkit/issues/1682),
+  [#1709](https://github.com/eizedev/pivotkit/issues/1709),
+  [#1714](https://github.com/eizedev/pivotkit/pull/1714), thanks @KirDE).
 - When the report gets narrower or wider, the Table and Chart tabs check the room for their
   icons again as the padding changes ([#1687](https://github.com/eizedev/pivotkit/issues/1687),
   [#1700](https://github.com/eizedev/pivotkit/pull/1700), thanks @KirDE).
