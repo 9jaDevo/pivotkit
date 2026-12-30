@@ -1,7 +1,6 @@
 {
     "docs": {
         "pages": {
-            "docs/getting-started/kubernetes.md": [491],
             "docs/privacy.md": [513],
             "docs/reference/mcp.md": [886],
             "docs/reference/rest.md": [950],
