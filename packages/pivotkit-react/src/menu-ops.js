@@ -10,7 +10,7 @@ import { belowLimits } from "./limits-context.js";
 import { fill } from "./labels.js";
 import { parseNumber } from "./numbers.js";
 import { dayMs, isoDay, isoYear, itemRuleText, valueConditionText, wholeYears, yearOf, yearText } from "./names.js";
-import { axisOf, clone, emptyPick, filterZoneFields, filtersOf, groupingOf, itemKey, numericResult, opOf, pickFilter, same, sameRef, setSort, sortOf, sourceOf } from "./view-ops.js";
+import { axisOf, clone, emptyPick, filterZoneFields, filtersOf, groupingOf, isFiltered, itemKey, numericResult, opOf, pickFilter, same, sameRef, selectedItems, setSort, sortOf, sourceOf } from "./view-ops.js";
 
 /** The operators of the menus' rules: on an item's name, on an item or its total. */
 export const RULE_OPS = Object.freeze({
@@ -190,6 +190,60 @@ export function setItemFilter(view, field, selected, all) {
 }
 
 /**
+ * One pick filter with some values let through (`kept`) and others left out (`dropped`); null is the
+ * blank. What it says of any other value stays.
+ */
+function editPick(f, kept, dropped) {
+    // a pick of the blanks alone lets no item through, so it is a list to keep without items
+    const pick = f.blanks === "only" ? { ...f, items: [], not: false, blanks: "include" } : f;
+    const changed = new Set([...kept, ...dropped].map(itemKey));
+    const named = (pick.not ? dropped : kept).filter((v) => v !== null);
+    const blanks = kept.includes(null) ? "include" : dropped.includes(null) ? "exclude" : pick.blanks;
+    return { ...pick, items: [...pick.items.filter((v) => !changed.has(itemKey(v))), ...named], blanks };
+}
+
+/**
+ * The picks of a field after ticks in the list of its values. A list that shows all of them writes
+ * the pick anew (setItemFilter), and so does `everything` (Select all). In a list cut at the limit
+ * only the values whose tick changed are written: what the picks say of the others stays, and a list
+ * of values to keep stays one. Null when a pick would grow to more than `max` items.
+ * @param {any} view
+ * @param {string} field
+ * @param {Set<string>} ticked  the keys (itemKey) of the listed values ticked
+ * @param {{ items: Array<{ value: unknown }>, truncated: boolean }} info  the list (fieldItems)
+ * @param {{ everything: boolean, max: number }} options  `max`: the limit `items`
+ */
+export function setListedItems(view, field, ticked, info, { everything, max }) {
+    const listed = info.items.map((i) => i.value);
+    if (everything || !info.truncated) {
+        return setItemFilter(view, field, everything ? listed : listed.filter((v) => ticked.has(itemKey(v))), listed);
+    }
+    const before = new Set(selectedItems(view, field, listed).map(itemKey));
+    const kept = listed.filter((v) => ticked.has(itemKey(v)) && !before.has(itemKey(v)));
+    const dropped = listed.filter((v) => !ticked.has(itemKey(v)) && before.has(itemKey(v)));
+    const picks = filtersOf(view, field, ["in"]);
+    const old = picks.length ? picks : [emptyPick(field)];
+    const next = old.map((f) => editPick(f, kept, dropped));
+    if (next.some((f, i) => f.items.length > Math.max(max, old[i].items.length))) {
+        return null;
+    }
+    return replaceFilters(view, field, ["in"], next.filter((f) => isFiltered({ filters: [f] }, field)));
+}
+
+/** The picks of a field in `view` replaced with those in `draft`. */
+export const takePicks = (view, field, draft) => replaceFilters(view, field, ["in"], filtersOf(draft, field, ["in"]));
+
+/** Whether the picks of a field leave out values that a list cut at the limit does not show. */
+export function dropsUnlisted(view, field, info) {
+    if (!info.truncated) {
+        return false;
+    }
+    const listed = new Set(info.items.map((i) => itemKey(i.value)));
+    const blankHidden = info.blanks > 0 && !listed.has(itemKey(null));
+    return filtersOf(view, field, ["in"]).some((f) => f.blanks === "only" || !f.not || (blankHidden && f.blanks === "exclude") || f.items.some((v) => !listed.has(itemKey(v))));
+}
+
+/**
  * A rule on the name of a field's items: a text filter ({ op, value, on }, `op` a menu's operator of
  * RULE_OPS.text, `on` textOn()), case and runs of whitespace ignored, or null to remove the field's
  * displayed text filter. After ×, put a new condition before the next name rule so it opens first.
@@ -365,9 +419,6 @@ export function ruleKind(encoded, view, field) {
  * @param {{ labels: any, locale: string, timeZone: string, date: boolean, number?: boolean, labelOf?: (v: number) => string | undefined, span?: { min: number, max: number } | null }} options
  */
 export function ruleText(view, f, { labels, locale, timeZone, date, number, labelOf, span }) {
-    if (f.type === "blank") {
-        return `${f.not ? labels.labelOps.notEquals : labels.labelOps.equals} ${labels.core.blank}`;
-    }
     return f.type === "value" ? valueConditionText(view, f, labels, locale) : itemRuleText(f, labels, locale, { timeZone, date, number, labelOf, span, weekStart: view.formatting?.weekStart });
 }
 
@@ -744,10 +795,10 @@ export function filterState(view, field, state, labels, locale, encoded) {
     } else if (state?.picked) {
         parts.push(labels.stateFiltered);
     }
-    // the chip's rules on the items (with a text rule), else the text rules said here
+    // the chip's rules on the items, else the rules on names and blanks said here
     parts.push(...(state?.rules ?? []));
     for (const f of view.filters.filter(ofField)) {
-        if (f.type === "value" || (f.type === "text" && !state?.rules)) {
+        if (f.type === "value" || (["text", "blank"].includes(f.type) && !state?.rules)) {
             parts.push(ruleText(view, f, { labels, locale, timeZone: "UTC", date: false, number: Boolean(encoded && isNumberField(encoded, field)) }));
         }
     }

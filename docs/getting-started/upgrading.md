@@ -72,8 +72,8 @@ says. A page loads the new version when it is reloaded.
 
 ### The container image { #update-image }
 
-Each release of pivotkit-server builds the image. It holds pivotkit-mcp and pivotkit-cli of
-the same commit, so a release of pivotkit-cli or pivotkit-mcp alone reaches the image with the next
+Each release of pivotkit-server builds the image. It holds the other packages of
+the same commit, so a release without pivotkit-server reaches the image with the next
 pivotkit-server release. Its [tags](../reference/container.md): `<version>` never moves, `<major>.<minor>`
 follows that minor version's highest patch, and `latest` follows the highest release, which can be a new
 minor version. Use the exact version or its digest in production, and
@@ -120,6 +120,26 @@ claude plugin update pivotkit-mcp@pivotkit
 ```
 
 ## What changed { #changes }
+
+### pivotkit-react and pivotkit-element: from 0.21.0 to 0.21.1 { #from-0-21-0 }
+
+The release fixes a vulnerability, named in the packages' changelogs: [update](#update) every pivotkit
+package you use. Container images up to pivotkit-server 0.15.0 do not have the fix. Every later release of
+pivotkit-server has it.
+
+The table lists the changes that need an action.
+
+| Change | Applies to you when | Action |
+| --- | --- | --- |
+| pivotkit-react 0.21.1 needs pivotkit-core 0.18.1: a click on a pie slice and the filter menu read what core now supplies | your page has no bundler and maps `pivotkit-core` with an import map | map pivotkit-core 0.18.1 together with pivotkit-react 0.21.1 |
+| New texts for a filter whose list is cut at the item limit: `partialList`, `searchListed`, `listedCount`, `scopeAll`, `unlistedOut` and `picksFull` | your `labels` are in a language of your own | add [the texts](../reference/localisation.md#another-language) |
+
+### pivotkit-core: from 0.18.0 to 0.18.1 { #from-core-0-18-0 }
+
+This patch fixes the vulnerability. Packages without a new version accept pivotkit-core 0.18.1:
+
+- In a project, run `npm update pivotkit-core`.
+- For a global installation, run its `npm install --global` command again.
 
 ### From 0.20 to 0.21 { #from-0-20 }
 

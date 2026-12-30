@@ -6,13 +6,22 @@ All notable changes to `pivotkit-react` are documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.21.1] - 2026-12-30
+
 ### Changed
 
+- Depends on `pivotkit-core` `^0.18.1` (was `^0.18.0`).
 - A click on a pie or donut slice uses the row supplied by pivotkit-core
   ([#1850](https://github.com/eizedev/pivotkit/issues/1850)).
 
 ### Fixed
 
+- Unticking or ticking a value in a list that is cut at the item limit keeps what the filter says of
+  the values beyond it. Before, a left-out value could come back and change the totals. The menu says
+  when such values are left out, and when a selection is full
+  ([#1840](https://github.com/eizedev/pivotkit/issues/1840)).
+- The field's chip and the first level of its menu name a saved rule on blank items, such as “is not
+  (blank)” ([#1901](https://github.com/eizedev/pivotkit/issues/1901)).
 - When a field has more values than the filter can list, both menus say so. They hide **Only**,
   disable **Select none** and say that search covers only listed values. The chip keeps its filter icon
   and says **Filtered** without a count
@@ -38,6 +47,11 @@ All notable changes to `pivotkit-react` are documented in this file. The format 
   room, also on a tablet and in a wide report. A tip waits until there is room for it
   ([#1853](https://github.com/eizedev/pivotkit/issues/1853),
   [#1861](https://github.com/eizedev/pivotkit/pull/1861), thanks @KirDE).
+
+### Security
+
+- This release fixes a vulnerability. Update every pivotkit package you use. Details:
+  [security advisory](https://github.com/eizedev/pivotkit/security/advisories/GHSA-hw4h-5vvh-pppc).
 
 ## [0.21.0] - 2026-12-29
 
