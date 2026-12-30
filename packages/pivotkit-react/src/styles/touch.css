@@ -43,8 +43,13 @@
         height: var(--pk-target-touch);
     }
 
-    /* Leave room for the aggregate name beside the touch controls before sharing a line. */
-    .pk-zone-values .pk-chips {
+    /* The chips move below the zone's heading before the touch controls leave a name no room. In
+       Filters and Values a long selection or aggregation can still shorten beside the heading. */
+    :is(.pk-zone-rows, .pk-zone-cols) .pk-chips {
+        flex-basis: min-content;
+    }
+
+    :is(.pk-zone-filters, .pk-zone-values) .pk-chips {
         flex-basis: 14.5em;
     }
 

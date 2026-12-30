@@ -272,7 +272,8 @@
 
 .pk-chips {
     display: flex;
-    /* beside the head, never below it by its own width: only the head's full width moves it down */
+    /* beside the head, never below it by its own width: only the head's full width moves it down
+       (on a touch screen the names need more room, touch.css) */
     flex: 1 1 0;
     flex-wrap: wrap;
     align-items: center;
@@ -377,16 +378,12 @@
    never shrinks: "Top 10" cut to "Top 1" reads as a wrong value. No part has a floor above its
    content, and no part a ceiling: a floor wider than the text (a short name held at 6em) widened
    that part and pushed the badges out of the label's clip with no "…" ("2025" showed as "2("). */
-.pk-chip-name {
-    flex: 0 1 auto;
+.pk-chip-name,
+.pk-chip-kept {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-
-.pk-chip-label .pk-chip-badge {
-    flex: none;
 }
 
 /* a chip in Filters, "Year: 2025": the name gives way before what the chip keeps (zones.jsx KeptName),
@@ -396,15 +393,8 @@
     min-width: 1.6em;
 }
 
-.pk-chip-kept {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.pk-chip-label .pk-chip-kept-whole {
+.pk-chip-badge,
+.pk-chip-kept-whole {
     flex: none;
 }
 
